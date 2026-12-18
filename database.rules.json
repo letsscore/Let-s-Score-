@@ -57,6 +57,20 @@
         }
       }
     },
+    "simulations": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com'",
+      "$simId": {
+        ".validate": "!newData.exists() || (newData.hasChildren(['title','classLevel','medium','type','createdAt']) && newData.child('title').isString() && newData.child('title').val().length <= 150 && newData.child('classLevel').isString() && newData.child('medium').isString() && (newData.child('type').val() === 'html' || newData.child('type').val() === 'link') && (newData.child('type').val() !== 'link' || (newData.child('url').isString() && newData.child('url').val().length <= 600)))"
+      }
+    },
+    "simulationFiles": {
+      "$simId": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com'",
+        ".validate": "!newData.exists() || (newData.child('html').isString() && newData.child('html').val().length <= 1500000)"
+      }
+    },
     "siteSettings": {
       ".read": true,
       ".write": "auth != null && auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com'",

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simulations & Animations | LET’S SCORE</title><meta name="description" content="Interactive science simulations and animations by class, medium and topic."><link rel="stylesheet" href="sim-common.css"></head><body><div class="wrap"><nav class="top"><a class="brand" href="index.html">🎓 LET'S SCORE</a><a href="index.html">← Home</a></nav>
+<h1>🎬 Simulations & Animations</h1><p class="muted" id="step">Loading…</p><div class="crumb" id="crumb"></div><div id="view"></div></div>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js';
+import {getDatabase,ref,get} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js';
+const db=getDatabase(initializeApp({apiKey:"AIzaSyBdsypDM6A2Q1LO3GTueeg8RfTirXGZIP8",authDomain:"lets-score-revisionary-test.firebaseapp.com",databaseURL:"https://lets-score-revisionary-test-default-rtdb.firebaseio.com",projectId:"lets-score-revisionary-test",storageBucket:"lets-score-revisionary-test.firebasestorage.app",messagingSenderId:"629595293837",appId:"1:629595293837:web:b0fd9e83f22651cd577ac4"}));
+const ORDER=['Class VI','Class VII','Class VIII','Class IX','Class X','Class XI','Class XII'],$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let items=[];
+const q=()=>{const p=new URLSearchParams(location.search);return{c:p.get('c')||'',m:p.get('m')||''}};
+const url=(c,m)=>'simulations.html'+(c?'?c='+encodeURIComponent(c)+(m?'&m='+encodeURIComponent(m):''):'');
+function render(){const{c,m}=q(),v=$('view');
+ const inC=items.filter(i=>!c||i.classLevel===c);
+ $('crumb').innerHTML=(c?`<a class="chip" href="${url()}">✏️ ${esc(c)}</a>`:'')+(m?`<a class="chip" href="${url(c)}">✏️ ${esc(m)} medium</a>`:'');
+ if(!items.length){$('step').textContent='';v.innerHTML='<div class="empty">No simulations have been published yet. Please check back soon!</div>';return}
+ if(!c){$('step').textContent='Step 1 of 3 · Choose your class';const cl=[...new Set(items.map(i=>i.classLevel))].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+  v.innerHTML='<div class="grid">'+cl.map(x=>`<a class="card" href="${url(x)}"><b>${esc(x)}</b><small>${items.filter(i=>i.classLevel===x).length} topic(s)</small></a>`).join('')+'</div>';return}
+ if(!m){$('step').textContent='Step 2 of 3 · Choose your medium';const md=[...new Set(inC.map(i=>i.medium))].sort();
+  if(!md.length){v.innerHTML='<div class="empty">Nothing here yet. <a href="simulations.html">Choose another class</a></div>';return}
+  v.innerHTML='<div class="grid">'+md.map(x=>`<a class="card" href="${url(c,x)}"><b>${esc(x)} Medium</b><small>${inC.filter(i=>i.medium===x).length} topic(s)</small></a>`).join('')+'</div>';return}
+ $('step').textContent='Step 3 of 3 · Choose a topic to play';
+ v.innerHTML='<input id="s" type="search" placeholder="🔍 Search topics…"><div class="grid" id="list"></div>';
+ const base=inC.filter(i=>i.medium===m).sort((a,b)=>(a.order??9999)-(b.order??9999)||a.title.localeCompare(b.title));
+ const draw=t=>{const f=base.filter(i=>(i.title+' '+(i.subject||'')+' '+(i.chapter||'')).toLowerCase().includes(t));
+  $('list').innerHTML=f.length?f.map(i=>`<a class="card" href="simulation-play.html?id=${encodeURIComponent(i.id)}">${i.subject||i.chapter?`<span class="tag">${esc([i.subject,i.chapter].filter(Boolean).join(' · '))}</span>`:''}<b>${esc(i.title)}</b><small>${esc(i.description||'')}</small><div style="margin-top:12px"><span class="btn">▶ Play</span></div></a>`).join(''):'<div class="empty" style="grid-column:1/-1">No matching topics.</div>'};
+ draw('');$('s').oninput=e=>draw(e.target.value.trim().toLowerCase())}
+addEventListener('popstate',render);
+try{const s=await get(ref(db,'simulations'));items=Object.entries(s.val()||{}).map(([id,v])=>({id,...v})).filter(i=>i&&i.title&&i.classLevel&&i.medium&&i.published!==false)}catch(e){$('step').textContent='Could not load simulations. Please refresh.';console.error(e)}
+if(items.length||$('step').textContent==='Loading…')render();
+</script></body></html>
