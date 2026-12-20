@@ -26,3 +26,18 @@ Generated login uses a Firebase Auth alias of the form username@accounts.letssco
 
 IMPORTANT
 The ZIP only prepares the files; it does not deploy them. Back up your current repository, upload the files, publish the database rules, and test with a new test account and a dummy UTR before accepting real payments. Do not make paid resources or database writes public.
+
+
+=== LATEST UPDATE: fees + password change ===
+1. New fees (one package, everything included - notes, NCERT solutions, question bank,
+   model papers, recorded video lectures and revisionary tests):
+   - Class X paid courses ......... Rs 299
+   - Class XI and XII Physics ..... Rs 499
+   The free Class X (Assamese) course is unchanged: notes only.
+   Old Rs 299 / Rs 999 package choice has been removed. Any approved paid student now
+   sees everything, including videos (existing Rs 299 'notes' students too).
+2. IMPORTANT: publish database.rules.json in Firebase Console > Realtime Database > Rules.
+   Without it, new payment requests (new fee amounts) and video access are rejected.
+3. Students can change the auto-generated password on change-password.html (linked from
+   the registration success box, login page, dashboard and classroom). They enter the
+   email used at sign-up, the current password and a new password (8+ chars, letters + numbers).

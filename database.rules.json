@@ -32,7 +32,7 @@
           ".read": "auth != null && (auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' || (root.child('studentProfiles').child(auth.uid).child('email').exists() && root.child('courseAccess').child($courseId).child(auth.uid).child('active').val() === true))"
         },
         "videos": {
-          ".read": "auth != null && (auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' || (root.child('studentProfiles').child(auth.uid).child('email').exists() && root.child('courseAccess').child($courseId).child(auth.uid).child('active').val() === true && root.child('courseAccess').child($courseId).child(auth.uid).child('package').val() === 'videos'))"
+          ".read": "auth != null && (auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' || (root.child('studentProfiles').child(auth.uid).child('email').exists() && root.child('courseAccess').child($courseId).child(auth.uid).child('active').val() === true))"
         },
         ".read": "auth != null && auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com'"
       }
@@ -41,7 +41,7 @@
       "$courseId": {
         "$uid": {
           ".read": "auth != null && (auth.uid === $uid || (auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com'))",
-          ".write": "auth != null && ((auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com') || (auth.uid === $uid && !data.exists() && root.child('studentProfiles').child(auth.uid).child('email').val() === auth.token.email && newData.exists() && newData.child('studentUid').val() === auth.uid && newData.child('courseId').val() === $courseId && newData.child('status').val() === 'pending' && newData.child('utr').isString() && newData.child('utr').val().length >= 6 && newData.child('utr').val().length <= 40 && newData.child('requestedAt').isNumber() && ((newData.child('package').val() === 'notes' && newData.child('fee').val() === 299 && newData.child('includesRecordedVideos').val() === false) || (newData.child('package').val() === 'videos' && newData.child('fee').val() === 999 && newData.child('includesRecordedVideos').val() === true))))",
+          ".write": "auth != null && ((auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1' && auth.token.email === 'abidurhussain2@gmail.com') || (auth.uid === $uid && !data.exists() && root.child('studentProfiles').child(auth.uid).child('email').val() === auth.token.email && newData.exists() && newData.child('studentUid').val() === auth.uid && newData.child('courseId').val() === $courseId && newData.child('status').val() === 'pending' && newData.child('utr').isString() && newData.child('utr').val().length >= 6 && newData.child('utr').val().length <= 40 && newData.child('requestedAt').isNumber() && (newData.child('package').val() === 'videos' && newData.child('includesRecordedVideos').val() === true && ((($courseId === 'class10-assamese-paid' || $courseId === 'class10-english') && newData.child('fee').val() === 299) || (($courseId === 'class11-physics' || $courseId === 'class12-physics') && newData.child('fee').val() === 499)))))",
           ".validate": "!newData.exists() || newData.hasChildren(['utr','courseId','package','fee','includesRecordedVideos','status','studentUid','requestedAt'])"
         },
         ".read": "auth != null && auth.uid === 'q8Ybthhc3jQEhQf4e5EAFpYIaDv1'"

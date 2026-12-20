@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<nav><div class="navin"><a class="logo" href="index.html">🎓 LET'S SCORE</a><div><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="register.html">Account</a></div></div></nav>
+<nav><div class="navin"><a class="logo" href="index.html">🎓 LET'S SCORE</a><div><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="register.html">Account</a><a href="change-password.html">Change password</a></div></div></nav>
 
 <main class="wrap">
 <section class="hero">
@@ -23,17 +23,12 @@
 <section id="payCard" class="card pay" style="display:none">
   <h2>💳 Enrol & Pay</h2>
   <p class="muted" id="feeText"></p>
-  <label for="packageSelect"><strong>Choose package</strong></label>
-  <select id="packageSelect" style="width:100%;margin-top:8px;padding:12px;border-radius:10px;background:#0d1930;border:1px solid var(--line);color:#fff;font-size:15px">
-    <option value="notes">₹299 — Study materials only</option>
-    <option value="videos">₹999 — Study materials + recorded video lectures</option>
-  </select>
-  <p class="muted" id="packageDescription">Includes notes, NCERT solutions, question bank and model papers.</p>
+  <p class="muted" id="packageDescription">Complete course: includes chapter-wise notes, NCERT solutions, question bank, model papers and all recorded video lectures.</p>
 
   <div class="paybox">
     <h3 style="margin-top:0">Pay using this UPI Number</h3>
     <p style="font-size:22px;margin:10px 0"><strong>UPI Number: <span id="upiNumberText">7636047997</span></strong></p>
-    <p class="muted">Open any UPI app (Google Pay, PhonePe, Paytm, BHIM…), choose <em>Pay to UPI number / mobile number</em>, enter the number above and pay the selected package fee.</p>
+    <p class="muted">Open any UPI app (Google Pay, PhonePe, Paytm, BHIM…), choose <em>Pay to UPI number / mobile number</em>, enter the number above and pay the course fee shown above.</p>
 
     <div class="upi-actions">
       <button id="copyUpiBtn" class="btn" type="button">📋 Copy UPI Number</button>
@@ -111,19 +106,18 @@ let course=null;
 const UPI_NUMBER = "7636047997";
 const WHATSAPP_NUMBER = "917002137940";
 
-let selectedPackage = "notes";
+const COURSE_FEES = {"class10-assamese-paid":299,"class10-english":299,"class11-physics":499,"class12-physics":499};
 function packageDetails() {
-  return selectedPackage === "videos"
-    ? { package: "videos", fee: 999, includesRecordedVideos: true, label: "Study materials + recorded video lectures" }
-    : { package: "notes", fee: 299, includesRecordedVideos: false, label: "Study materials only" };
+  const fee = COURSE_FEES[id] || 499;
+  return { package: "videos", fee, includesRecordedVideos: true, label: "Complete course (all study materials + recorded video lectures)" };
 }
 function setupPayment(courseData) {
   const name = courseData.name || "LET'S SCORE Course";
   const details = packageDetails();
   const fee = details.fee;
-  document.getElementById("feeText").textContent = `Selected package fee: ₹${fee}`;
-  document.getElementById("packageDescription").textContent = details.label + (selectedPackage === "notes" ? ". Includes notes, NCERT solutions, question bank and model papers." : ". Includes all study materials plus recorded video lectures.");
-  const waText = encodeURIComponent(`Hello LET'S SCORE,\nI have paid ₹${fee} for ${name}.\nPackage: ${details.label}\nUPI Number: ${UPI_NUMBER}\nI am sending my payment receipt for verification. My UTR is entered on the course page.`);
+  document.getElementById("feeText").textContent = `Course fee: ₹${fee} (all resources + recorded video lectures)`;
+  document.getElementById("packageDescription").textContent = "Complete course: includes chapter-wise notes, NCERT solutions, question bank, model papers and all recorded video lectures.";
+  const waText = encodeURIComponent(`Hello LET'S SCORE,\nI have paid ₹${fee} for ${name}.\nPlan: ${details.label}\nUPI Number: ${UPI_NUMBER}\nI am sending my payment receipt for verification. My UTR is entered on the course page.`);
   document.getElementById("whatsappBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 }
 
@@ -173,7 +167,7 @@ async function loadCourseCatalog(){
           <h3>${esc(c.name)}</h3>
           <p><strong>${paid?"💳 PAID COURSE":"🟢 FREE COURSE"}</strong></p>
           <p>${esc([c.className,c.subject,c.language].filter(Boolean).join(" • "))}</p>
-          ${paid?'<p><strong>₹299 materials / ₹999 materials + videos</strong></p>':'<p>Free notes after registration</p>'}
+          ${paid?`<p><strong>₹${COURSE_FEES[courseId]||499} · all resources + recorded videos</strong></p>`:'<p>Free notes after registration</p>'}
           <p><a class="btn" href="course.html?id=${encodeURIComponent(courseId)}">${paid?"Choose course":"View free course"} →</a></p>
         </div>`;
       }).join("");
@@ -207,22 +201,22 @@ const COURSE_CATALOG = {
   "class10-assamese-paid": {
     name: "Class X Science — Assamese Medium",
     className: "Class X", subject: "Science", language: "Assamese Medium",
-    type: "paid", fee: 299, description: "Chapter-wise notes, NCERT solutions, question bank and practice papers."
+    type: "paid", fee: 299, description: "Chapter-wise notes, NCERT solutions, question bank, practice papers and recorded video lectures."
   },
   "class10-english": {
     name: "Class X Science — English Medium",
     className: "Class X", subject: "Science", language: "English Medium",
-    type: "paid", fee: 299, description: "Chapter-wise notes, NCERT solutions, question bank and practice papers."
+    type: "paid", fee: 299, description: "Chapter-wise notes, NCERT solutions, question bank, practice papers and recorded video lectures."
   },
   "class11-physics": {
     name: "Class XI Physics — English Medium",
     className: "Class XI", subject: "Physics", language: "English Medium",
-    type: "paid", fee: 299, description: "Chapter-wise Physics notes, NCERT solutions, question bank and practice papers."
+    type: "paid", fee: 499, description: "Chapter-wise Physics notes, NCERT solutions, question bank, practice papers and recorded video lectures."
   },
   "class12-physics": {
     name: "Class XII Physics — English Medium",
     className: "Class XII", subject: "Physics", language: "English Medium",
-    type: "paid", fee: 299, description: "Chapter-wise Physics notes, NCERT solutions, question bank and practice papers."
+    type: "paid", fee: 499, description: "Chapter-wise Physics notes, NCERT solutions, question bank, practice papers and recorded video lectures."
   }
 };
 
@@ -275,7 +269,7 @@ async function loadCourse(){
       document.getElementById("payCard").style.display=studentUid===ADMIN_UID?"none":"block";
       setupPayment(course);
       document.getElementById("locked").style.display="block";
-      document.getElementById("locked").textContent="🔒 Choose a package, pay using UPI, enter your UTR, and submit it for teacher approval. Your course materials appear after approval.";
+      document.getElementById("locked").textContent="🔒 Pay the course fee using UPI, enter your UTR, and submit it for teacher approval. Your course materials appear after approval.";
       const saved=localStorage.getItem("ls_utr_"+id); if(saved) document.getElementById("utr").value=saved;
       if(studentUid!==ADMIN_UID) await saveSelection(id,studentUid,"paid");
       document.getElementById("resources").style.display="none";
@@ -410,7 +404,7 @@ async function checkStudentAccess(){
 
     const accessSnap=await get(ref(db,`courseAccess/${id}/${studentUid}`));
     if(accessSnap.exists() && accessSnap.val()?.active===true){
-      activePackage=accessSnap.val()?.package==="videos"?"videos":"notes";
+      activePackage="videos";
       localStorage.setItem("ls_access_"+id,"1");
       setMessage("✓ Access granted.",true);
       unlock();
@@ -432,10 +426,6 @@ async function checkStudentAccess(){
   }
 }
 document.getElementById("copyUpiBtn").addEventListener("click",async()=>{const b=document.getElementById("copyUpiBtn");try{await navigator.clipboard.writeText(UPI_NUMBER);b.textContent="✓ Copied";}catch(e){b.textContent="UPI Number: "+UPI_NUMBER;}setTimeout(()=>{b.textContent="📋 Copy UPI Number";},2500);});
-document.getElementById("packageSelect").addEventListener("change", e => {
-  selectedPackage = e.target.value === "videos" ? "videos" : "notes";
-  if (course) setupPayment(course);
-});
 document.getElementById("checkBtn").addEventListener("click",()=>{
   requestAccess(document.getElementById("utr").value);
 });
