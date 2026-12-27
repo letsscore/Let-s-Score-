@@ -3,36 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Course Enrolment & Payment | LET’S SCORE</title>
-<style>
-:root{--bg:#07111f;--bg2:#0d1930;--card:#12213a;--line:#263756;--text:#f8fafc;--muted:#b9c5d8;--blue:#38bdf8;--gold:#fbbf24;--green:#4ade80;--red:#f87171}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,var(--bg),var(--bg2));color:var(--text);font-family:Arial,sans-serif;line-height:1.65}.wrap{max-width:1000px;margin:auto;padding:0 16px 50px}nav{border-bottom:1px solid #ffffff14;background:#07111fee;padding:14px 0}.navin{max-width:1000px;margin:auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{color:var(--blue);font-size:23px;font-weight:900;text-decoration:none}nav a{color:#e2e8f0;text-decoration:none;margin-left:14px;font-weight:700;font-size:13px}.hero{text-align:center;padding:48px 0 28px}.kicker{color:var(--blue);font-weight:900;letter-spacing:1.5px;font-size:13px}h1{font-size:clamp(32px,7vw,56px);margin:8px 0}.muted{color:var(--muted)}.badge{display:inline-block;padding:5px 11px;border-radius:20px;background:#ffffff0d;color:#bae6fd;font-size:12px;font-weight:900}.card{background:rgba(18,33,58,.97);border:1px solid var(--line);border-radius:20px;padding:22px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.item{background:#ffffff06;border:1px solid #ffffff12;border-radius:15px;padding:18px}.item a{color:var(--blue);font-weight:800;text-decoration:none}.pay{border-left:4px solid var(--gold)}input{width:100%;padding:12px;border-radius:10px;background:#0d1930;border:1px solid var(--line);color:#fff;font-size:15px}.btn{display:inline-block;margin-top:12px;padding:11px 16px;border-radius:10px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0ea5e9,#6366f1);font-weight:900;border:0;cursor:pointer;font-size:15px}.msg{margin-top:12px;font-weight:800}.ok{color:var(--green)}.paybox{margin-top:16px;padding:18px;border:1px solid #3b4e70;border-radius:16px;background:#0d1930;text-align:center}.upi-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.upi-actions .btn{margin-top:0}.receipt{margin-top:14px;color:var(--muted);font-size:14px}.bad{color:var(--red)}.lock{border:1px dashed #465985;border-radius:15px;padding:22px;text-align:center;color:var(--muted)}footer{border-top:1px solid #ffffff14;padding:25px 0;text-align:center;color:var(--muted)}iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-top:10px}small{color:var(--muted)}
+<title>Course Enrolment & Payment | LET’S SCORE</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
 
-/* LET'S SCORE professional checkout refresh */
-:root{--blue:#35c7f4;--gold:#fbbf24;--green:#4ade80;--line:#25486b}
-body{background:radial-gradient(ellipse at 15% -10%,#163f68 0,transparent 42%),linear-gradient(150deg,#061326,#0b1b33 60%,#07111f)}
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 8px 28px #0002}
-.logo{letter-spacing:-.5px} .hero{padding:34px 0 24px}.hero .kicker{display:inline-block;padding:7px 12px;border:1px solid #38bdf84d;border-radius:999px;background:#0e749022}
-.card{border-radius:22px;background:linear-gradient(145deg,#102846f5,#0c1c33f5);border-color:#2d4d70;box-shadow:0 18px 48px #0002;padding:clamp(18px,3vw,28px)}
-#payCard{border-left:0;position:relative;overflow:hidden}#payCard:before{content:"SECURE COURSE ENROLMENT";display:inline-block;color:#67e8f9;font-size:11px;font-weight:900;letter-spacing:1.4px;border:1px solid #155e75;background:#083344;padding:7px 11px;border-radius:999px;margin-bottom:8px}
-#feeText{font-size:22px;font-weight:900;color:#f8fafc}#packageSelect{min-height:50px!important;border-radius:14px!important;border-color:#3c6286!important;background:#08182d!important;font-weight:700}
-#packageDescription{padding:12px 14px;background:#081a2f;border:1px solid #203f5f;border-radius:12px}
-.paybox{background:linear-gradient(145deg,#0a1b31,#102743);border:1px solid #2c557a;border-radius:20px;padding:clamp(18px,4vw,28px);margin-top:22px}
-.paybox h3{font-size:21px}.upi-actions .btn{flex:1;min-width:190px;text-align:center;justify-content:center;padding:14px 18px;border-radius:13px}.upi-actions .btn:first-child{background:linear-gradient(120deg,#0891b2,#2563eb)}.upi-actions .btn:last-child{background:#14532d}
-.receipt{max-width:620px;margin:18px auto 0;line-height:1.8}.receipt strong{color:#e2e8f0}
-#utr{margin-top:8px;min-height:50px;border-radius:13px}#checkBtn{width:100%;padding:14px;border-radius:13px}
-#catalogSection .item{background:linear-gradient(145deg,#122c4b,#0a1c32);border-color:#2c4b6b;border-radius:17px;transition:transform .18s,border-color .18s}#catalogSection .item:hover{transform:translateY(-3px);border-color:#38bdf8}
-#resources{display:grid;gap:10px}.resource-section{padding:16px;border:1px solid #274665;border-radius:16px;background:#0a1b30}.resource-section h3,.resource-section h2{margin-top:0}.resource-section a{display:flex;align-items:center;gap:10px;padding:12px;margin-top:8px;border:1px solid #294966;border-radius:12px;background:#102744;color:#dff6ff;text-decoration:none;font-weight:700}.resource-section a:hover{border-color:#38bdf8;background:#123452}
-.lock{background:#0a1a2e;border-style:solid;border-color:#294665;border-radius:16px}footer{margin-top:24px}
-@media(max-width:600px){.navin{align-items:flex-start}.navin>div{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}.navin>div a{margin:0}.hero{padding-top:26px}.paybox{padding:16px}.upi-actions{flex-direction:column}.upi-actions .btn{width:100%}}
-
-</style>
 </head>
-<body>
-<nav><div class="navin"><a class="logo" href="index.html">🎓 LET'S SCORE</a><div><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="register.html">Account</a><a href="change-password.html">Change password</a></div></div></nav>
+<body class="app">
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🎓 LET'S <b>SCORE</b></a><nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="dashboard.html">My learning</a><a href="revisionary-test.html">Revisionary tests</a><a href="change-password.html">Change password</a></nav></div></header><div class="gamosa" aria-hidden="true"></div>
+
 
 <main class="wrap">
-<section class="hero">
+<section class="page-hero">
   <div class="kicker">LET'S SCORE ENROLMENT &amp; PAYMENT</div>
   <h1 id="courseName">Loading...</h1>
   <p id="courseInfo" class="muted"></p>
@@ -46,7 +25,7 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 8px
 <section id="payCard" class="card pay" style="display:none">
   <h2>💳 Enrolment & Payment</h2>
   <p class="muted" id="feeText"></p>
-  <p class="muted" id="packageDescription">Includes premium notes, NCERT solutions, question bank with answers and model exam question papers. Video lectures are coming soon.</p>
+  <p class="muted" id="packageDescription">Includes premium notes, NCERT solutions, question bank with answers and model exam question papers. Video lectures coming soon — for paid courses only.</p>
 
   <div class="paybox">
     <h3 style="margin-top:0">Pay using this UPI Number</h3>
@@ -61,7 +40,7 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 8px
     <div class="receipt">
       After payment, <strong>save your UTR / Transaction Reference Number</strong> and submit it below for admin approval.
       Send the payment receipt to WhatsApp <strong>7002137940</strong>.
-      Your teacher will verify the payment and approve the UTR.
+      The admin will verify the payment and approve the UTR.
     </div>
   </div>
 
@@ -74,15 +53,12 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 8px
   </div>
 </section>
 
-<section class="card">
-  <h2>📚 Course Resources</h2>
-  <div id="locked" class="lock">Loading course access...</div>
-  <div id="resources" style="display:none"></div>
-</section>
+<div id="locked" class="lock">Loading course access...</div>
 </main>
 
-<footer>LET'S SCORE<br>Learn • Revise • Practise • Score</footer>
 
+
+<footer><div class="wrap"><div><strong>LET'S SCORE</strong><br>For students from Assam · Assamese &amp; English</div><div>WhatsApp <a href="https://wa.me/917002137940">7002137940</a><br><a href="mailto:letsscoreedu@gmail.com">letsscoreedu@gmail.com</a></div></div></footer>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
 import { getDatabase, ref, get, onValue, set } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js";
@@ -116,9 +92,9 @@ let course=null;
 const UPI_NUMBER = "7636047997";
 const WHATSAPP_NUMBER = "917002137940";
 
-const COURSE_FEES = {"class10-assamese-paid":299,"class10-english":299,"class11-physics":499,"class12-physics":499};
+const COURSE_FEES = {"class10-assamese-paid":199,"class10-english":199,"class11-physics":499,"class12-physics":299};
 function packageDetails() {
-  const fee = COURSE_FEES[id] || 499;
+  const fee = COURSE_FEES[id];
   return { package: "videos", fee, includesRecordedVideos: true, label: "Premium course" };
 }
 function setupPayment(courseData) {
@@ -126,7 +102,7 @@ function setupPayment(courseData) {
   const details = packageDetails();
   const fee = details.fee;
   document.getElementById("feeText").textContent = `Course fee: ₹${fee}`;
-  document.getElementById("packageDescription").textContent = "Includes premium notes, NCERT solutions, question bank with answers and model exam question papers. Video lectures are coming soon.";
+  document.getElementById("packageDescription").textContent = "Includes premium notes, NCERT solutions, question bank with answers and model exam question papers. Video lectures coming soon — for paid courses only.";
   const waText = encodeURIComponent(`Hello LET'S SCORE,\nI have paid ₹${fee} for ${name}.\nPlan: ${details.label}\nUPI Number: ${UPI_NUMBER}\nI am sending my payment receipt for verification. My UTR is entered on the course page.`);
   document.getElementById("whatsappBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 }
@@ -143,10 +119,10 @@ function setMessage(text,ok=false){
 
 
 const COURSE_CATALOG = {
-  "class10-assamese-paid": {name:"Class X Science — Assamese Medium",className:"Class X",subject:"Science",language:"Assamese Medium",type:"paid",fee:299},
-  "class10-english": {name:"Class X Science — English Medium",className:"Class X",subject:"Science",language:"English Medium",type:"paid",fee:299},
+  "class10-assamese-paid": {name:"Class X Science — Assamese Medium",className:"Class X",subject:"Science",language:"Assamese Medium",type:"paid",fee:199},
+  "class10-english": {name:"Class X Science — English Medium",className:"Class X",subject:"Science",language:"English Medium",type:"paid",fee:199},
   "class11-physics": {name:"Class XI Physics — English Medium",className:"Class XI",subject:"Physics",language:"English Medium",type:"paid",fee:499},
-  "class12-physics": {name:"Class XII Physics — English Medium",className:"Class XII",subject:"Physics",language:"English Medium",type:"paid",fee:499}
+  "class12-physics": {name:"Class XII Physics — English Medium",className:"Class XII",subject:"Physics",language:"English Medium",type:"paid",fee:299}
 };
 /* Courses open for new enrolment. Add an ID here (and in database.rules.json) when a course launches. */
 const OPEN_COURSES = ["class10-assamese-paid","class12-physics"];
@@ -173,52 +149,13 @@ async function loadCourse(){
   document.getElementById("payCard").style.display=studentUid===ADMIN_UID?"none":"block";
   setupPayment(course);
   document.getElementById("locked").style.display="block";
-  document.getElementById("locked").textContent="🔒 Pay the course fee using UPI, enter your UTR, and submit it for teacher approval. Your course materials appear after approval.";
+  document.getElementById("locked").textContent="🔒 Pay the course fee using UPI, enter your UTR, and submit it for admin approval. Your course materials appear after approval.";
   const saved=localStorage.getItem("ls_utr_"+id);
   if(saved) document.getElementById("utr").value=saved;
-  document.getElementById("resources").style.display="none";
   if(studentUid!==ADMIN_UID){try{await saveSelection(id,studentUid,"paid");}catch(e){console.warn("Could not save course selection.",e);}}
 }
 
-function unlock(){
-  document.getElementById("locked").style.display="none";
-  document.getElementById("resources").style.display="block";
-
-  const cats={
-    notes:"📖 Premium Notes",
-    solutions:"📘 NCERT Solutions",
-    questions:"❓ Question Bank with Answers",
-    papers:"📄 Model Exam Question Papers"
-  };
-
-  Object.entries(cats).forEach(([cat,label])=>{
-    onValue(ref(db,`courseResources/${id}/${cat}`),snap=>{
-      const box=document.getElementById("resources");
-      let el=box.querySelector(`[data-cat="${cat}"]`);
-
-      if(!el){
-        el=document.createElement("section");
-        el.className="card";
-        el.dataset.cat=cat;
-        el.innerHTML=`<h2>${label}</h2><div class="grid"></div>`;
-        box.appendChild(el);
-      }
-
-      const grid=el.querySelector(".grid");
-      const data=snap.val()||{};
-      const items=Object.values(data).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
-
-      grid.innerHTML=items.length
-        ?items.map(x=>{
-          const title=esc(x.title||"Resource");
-          const key=Object.keys(data).find(k=>data[k]===x);
-          const href=`resource.html?course=${encodeURIComponent(id)}&category=${encodeURIComponent(cat)}&id=${encodeURIComponent(key||"")}`;
-          return `<div class="item"><strong>${title}</strong><p><a href="${href}">Open material →</a></p></div>`;
-        }).join("")
-        :'<p class="muted">Nothing added yet.</p>';
-    });
-  });
-}
+function unlock(){location.replace('learn.html?course='+encodeURIComponent(id));}
 
 async function requestAccess(raw){
   const u=normalize(raw);
@@ -244,10 +181,10 @@ async function requestAccess(raw){
         return;
       }
       if (currentStatus === "pending") {
-        setMessage("Your payment request is already submitted and is awaiting teacher approval.");
+        setMessage("Your payment request is already submitted and is awaiting admin approval.");
         return;
       }
-      setMessage("A previous request exists. Please contact the teacher to reopen or review it.");
+      setMessage("A previous request exists. Please contact the admin to reopen or review it.");
       return;
     }
     const details = packageDetails();
@@ -266,7 +203,7 @@ async function requestAccess(raw){
     });
 
     localStorage.setItem("ls_utr_"+id,u);
-    setMessage("✓ UTR submitted. Your teacher must approve the payment before access is unlocked.");
+    setMessage("✓ UTR submitted. The admin must approve the payment before access is unlocked.");
   }catch(e){
     console.error(e);
     setMessage("Could not submit the UTR request. Please try again.");
@@ -292,9 +229,9 @@ async function checkStudentAccess(){
     if(requestSnap.exists()){
       const status=requestSnap.val()?.status||"pending";
       if(status==="rejected"){
-        setMessage("Your payment request was not approved. Please contact the teacher.");
+        setMessage("Your payment request was not approved. Please contact the admin.");
       }else{
-        setMessage("Payment request received. Waiting for teacher approval.");
+        setMessage("Payment request received. Waiting for admin approval.");
       }
     }
   }catch(e){
@@ -342,7 +279,6 @@ else onAuthStateChanged(auth,async user=>{
 </script>
 
 <!-- Shared navigation controls: available on every student and admin page -->
-<style id="site-home-back-style">.site-home-back{position:fixed!important;left:auto!important;right:12px!important;bottom:12px!important;top:auto!important;z-index:99999!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;width:auto!important;min-width:0!important;max-width:calc(100vw - 24px)!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;transform:none!important;white-space:nowrap!important;overflow:visible!important;box-sizing:border-box!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;flex-wrap:nowrap!important}.site-home-back a,.site-home-back button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:34px!important;max-height:none!important;writing-mode:horizontal-tb!important;text-orientation:mixed!important;transform:none!important;white-space:nowrap!important;overflow:visible!important;box-sizing:border-box!important;font:600 13px/1.2 Arial,sans-serif!important;color:#f4f8ff!important;background:#153452!important;border:1px solid #3a6385!important;border-radius:9px!important;padding:9px 12px!important;text-decoration:none!important;cursor:pointer!important}.site-home-back a:hover,.site-home-back button:hover{background:#12627a!important}@media(max-width:520px){.site-home-back{right:8px!important;bottom:8px!important;left:auto!important;max-width:calc(100vw - 16px)!important}.site-home-back a,.site-home-back button{font-size:13px!important;min-height:34px!important;padding:9px 12px!important}}</style>
 <nav class="site-home-back" aria-label="Page navigation"><button type="button" id="siteBackButton" aria-label="Go back">← Back</button></nav>
 <script id="site-home-back-script">document.getElementById('siteBackButton')?.addEventListener('click',function(){if(window.history.length>1){window.history.back()}else{window.location.href='index.html'}});</script>
 
