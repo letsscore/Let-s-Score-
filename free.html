@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free NCERT Solutions, Class X Science (Assamese) | LET'S SCORE</title>
+<meta name="description" content="Free Class X Science NCERT solutions in Assamese medium. No login needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="logo" href="index.html">🎓 LET'S <b>SCORE</b></a><nav class="menu" aria-label="Main"><a href="index.html">Home</a><a href="courses.html">Courses</a><a href="simulations.html">Simulations</a><a href="how-it-works.html">How it works</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="login.html">Student login</a><a class="join" href="register.html">Register</a></nav></div></header>
+<div class="gamosa" aria-hidden="true"></div>
+<main>
+<section class="page-hero"><div class="wrap"><h1>Free NCERT solutions</h1><p>Class X Science — Assamese Medium. No registration or login needed.</p></div></section>
+<section class="sec"><div class="wrap"><ul class="list" id="list" aria-live="polite"><li class="empty">Loading solutions…</li></ul>
+<p class="soonbar">🎬 Video lectures are coming soon.</p></div></section>
+</main>
+<footer><div class="wrap"><div><strong>LET'S SCORE</strong><br>For students from Assam · Assamese &amp; English</div><div>WhatsApp <a href="https://wa.me/917002137940">7002137940</a><br><a href="mailto:letsscoreedu@gmail.com">letsscoreedu@gmail.com</a></div><div><a href="courses.html">Courses</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a><br><a href="admin-control.html">Admin login</a></div></div></footer>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js';
+import {getDatabase,ref,get} from 'https://www.gstatic.com/firebasejs/12.1.0/firebase-database.js';
+const db=getDatabase(initializeApp({apiKey:'AIzaSyBdsypDM6A2Q1LO3GTueeg8RfTirXGZIP8',authDomain:'lets-score-revisionary-test.firebaseapp.com',databaseURL:'https://lets-score-revisionary-test-default-rtdb.firebaseio.com',projectId:'lets-score-revisionary-test',appId:'1:629595293837:web:b0fd9e83f22651cd577ac4'}));
+const list=document.getElementById('list');
+const show=text=>{const li=document.createElement('li');li.className='empty';li.textContent=text;list.replaceChildren(li)};
+try{
+ const data=(await get(ref(db,'courseResources/class10-assamese-free/solutions'))).val()||{};
+ const items=Object.entries(data).filter(([,x])=>x&&x.url).sort((a,b)=>Number(a[1].sortOrder||a[1].createdAt||0)-Number(b[1].sortOrder||b[1].createdAt||0));
+ if(!items.length)show('No solutions have been published yet. Please check back soon.');
+ else list.replaceChildren(...items.map(([key,x])=>{const li=document.createElement('li'),a=document.createElement('a');a.href='resource.html?course=class10-assamese-free&category=solutions&id='+encodeURIComponent(key);a.textContent='📘 '+(x.title||'NCERT solution');li.append(a);return li}));
+}catch(e){console.error(e);show('Could not load the solutions. Please check your internet and refresh.')}
+</script>
+</body>
+</html>
