@@ -38,16 +38,15 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 8px
   <p id="courseInfo" class="muted"></p>
   <span id="courseBadge" class="badge"></span>
 </section>
-<section class="section" id="assam-learning-note"><div class="card feature"><strong>Made especially for students from Assam</strong><p>This platform is explicitly made for students from Assam.</p><p><strong>Recorded video lecture languages:</strong> Assamese-medium paid course — Assamese; English-medium paid course — Assamese-English combination.</p></div></section>
 <section id="checkout-steps" class="grid" style="margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
-<div class="item"><span class="badge">STEP 01</span><h3>Choose your course</h3><p class="muted">One fee unlocks all notes, resources and recorded video lectures.</p></div>
+<div class="item"><span class="badge">STEP 01</span><h3>Choose your course</h3><p class="muted">One fee unlocks premium notes, NCERT solutions, question bank and model papers.</p></div>
 <div class="item"><span class="badge">STEP 02</span><h3>Pay with UPI</h3><p class="muted">Pay to the UPI number shown below using any UPI app.</p></div>
 <div class="item"><span class="badge">STEP 03</span><h3>Submit your UTR</h3><p class="muted">Admin manually verifies the payment before access is activated.</p></div>
 </section>
 <section id="payCard" class="card pay" style="display:none">
   <h2>💳 Enrolment & Payment</h2>
   <p class="muted" id="feeText"></p>
-  <p class="muted" id="packageDescription">Complete course: includes chapter-wise notes, NCERT solutions, question bank, model papers and all recorded video lectures.</p>
+  <p class="muted" id="packageDescription">Includes premium notes, NCERT solutions, question bank with answers and model exam question papers. Video lectures are coming soon.</p>
 
   <div class="paybox">
     <h3 style="margin-top:0">Pay using this UPI Number</h3>
@@ -73,19 +72,6 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);box-shadow:0 8px
     <button class="btn" id="checkBtn" type="button">Submit UTR for approval</button>
     <div id="msg" class="msg"></div>
   </div>
-</section>
-
-<section id="freeEnrollCard" class="card" style="display:none">
-  <h2>🟢 Enrol in your free course</h2>
-  <p class="muted">Confirm your selection. This free course will then appear in your account after you log in.</p>
-  <button id="freeEnrollBtn" class="btn" type="button">Enrol in free course →</button>
-  <div id="freeEnrollMsg" class="msg" role="status"></div>
-</section>
-
-<section id="catalogSection" class="card" style="display:none;">
-  <h2>📚 Available Courses</h2>
-  <p class="muted">Choose a course to view its resources and enrollment options.</p>
-  <div id="courseCatalog" class="grid"></div>
 </section>
 
 <section class="card">
@@ -133,14 +119,14 @@ const WHATSAPP_NUMBER = "917002137940";
 const COURSE_FEES = {"class10-assamese-paid":299,"class10-english":299,"class11-physics":499,"class12-physics":499};
 function packageDetails() {
   const fee = COURSE_FEES[id] || 499;
-  return { package: "videos", fee, includesRecordedVideos: true, label: "Complete course (all study materials + recorded video lectures)" };
+  return { package: "videos", fee, includesRecordedVideos: true, label: "Premium course" };
 }
 function setupPayment(courseData) {
   const name = courseData.name || "LET'S SCORE Course";
   const details = packageDetails();
   const fee = details.fee;
-  document.getElementById("feeText").textContent = `Course fee: ₹${fee} (all resources + recorded video lectures)`;
-  document.getElementById("packageDescription").textContent = "Complete course: includes chapter-wise notes, NCERT solutions, question bank, model papers and all recorded video lectures.";
+  document.getElementById("feeText").textContent = `Course fee: ₹${fee}`;
+  document.getElementById("packageDescription").textContent = "Includes premium notes, NCERT solutions, question bank with answers and model exam question papers. Video lectures are coming soon.";
   const waText = encodeURIComponent(`Hello LET'S SCORE,\nI have paid ₹${fee} for ${name}.\nPlan: ${details.label}\nUPI Number: ${UPI_NUMBER}\nI am sending my payment receipt for verification. My UTR is entered on the course page.`);
   document.getElementById("whatsappBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
 }
@@ -149,14 +135,6 @@ function setupPayment(courseData) {
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
 const normalize=v=>String(v||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");
 
-function video(url){
-  const y=String(url||"").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{6,})/);
-  if(y) return `<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen loading="lazy"></iframe>`;
-  const d=String(url||"").match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if(d) return `<iframe src="https://drive.google.com/file/d/${d[1]}/preview" allowfullscreen loading="lazy"></iframe>`;
-  return `<video controls style="width:100%;margin-top:10px" src="${esc(url)}"></video>`;
-}
-
 function setMessage(text,ok=false){
   const m=document.getElementById("msg");
   m.className="msg "+(ok?"ok":"bad");
@@ -164,85 +142,14 @@ function setMessage(text,ok=false){
 }
 
 
-async function loadCourseCatalog(){
-  const catalogSection=document.getElementById("catalogSection");
-  const catalog=document.getElementById("courseCatalog");
-  const courseName=document.getElementById("courseName");
-  const courseBadge=document.getElementById("courseBadge");
-  const courseInfo=document.getElementById("courseInfo");
-
-  catalogSection.style.display="block";
-  courseName.textContent="Choose Your Course";
-  courseBadge.textContent="LET'S SCORE COURSES";
-  courseInfo.textContent="Select a course below.";
-
-  try{
-    const snap=await get(ref(db,"courses"));
-    const data=snap.val()||{};
-    const entries=Object.entries(data).sort((a,b)=>
-      String(a[1]?.name||"").localeCompare(String(b[1]?.name||""))
-    );
-
-    if(!entries.length){
-      const fallbackEntries = Object.entries(COURSE_CATALOG);
-      catalog.innerHTML=fallbackEntries.map(([courseId,c])=>{
-        const paid=c.type==="paid";
-        return `<div class="item">
-          <h3>${esc(c.name)}</h3>
-          <p><strong>${paid?"💳 PAID COURSE":"🟢 FREE COURSE"}</strong></p>
-          <p>${esc([c.className,c.subject,c.language].filter(Boolean).join(" • "))}</p>
-          ${paid?`<p><strong>₹${COURSE_FEES[courseId]||499} · all resources + recorded videos</strong></p>`:'<p>Free notes after registration</p>'}
-          <p><a class="btn" href="enrolment.html?id=${encodeURIComponent(courseId)}">${paid?"Choose course":"View free course"} →</a></p>
-        </div>`;
-      }).join("");
-      return;
-    }
-
-    catalog.innerHTML=entries.map(([courseId,c])=>{
-      const type=c?.type==="paid" ? "💳 PAID COURSE" : "🟢 FREE COURSE";
-      const fee=c?.type==="paid" ? `<p><strong>Fee: ₹${Number(c?.fee||0)}</strong></p>` : "";
-      const info=[c?.className,c?.subject,c?.language].filter(Boolean).join(" • ");
-      return `<div class="item">
-        <h3>${esc(c?.name||"Course")}</h3>
-        <p><strong>${type}</strong></p>
-        <p>${esc(info)}</p>
-        ${fee}
-        <p><a class="btn" href="enrolment.html?id=${encodeURIComponent(courseId)}">Open Course →</a></p>
-      </div>`;
-    }).join("");
-  }catch(e){
-    console.error(e);
-    catalog.innerHTML='<div class="item"><p class="muted">Could not load courses. Please try again.</p></div>';
-  }
-}
-
 const COURSE_CATALOG = {
-  "class10-assamese-free": {
-    name: "Class X Science — Assamese Medium",
-    className: "Class X", subject: "Science", language: "Assamese Medium",
-    type: "free", description: "Free chapter-wise Science notes for Assamese-medium students."
-  },
-  "class10-assamese-paid": {
-    name: "Class X Science — Assamese Medium",
-    className: "Class X", subject: "Science", language: "Assamese Medium",
-    type: "paid", fee: 299, description: "Chapter-wise notes, NCERT solutions, question bank, practice papers and recorded video lectures."
-  },
-  "class10-english": {
-    name: "Class X Science — English Medium",
-    className: "Class X", subject: "Science", language: "English Medium",
-    type: "paid", fee: 299, description: "Chapter-wise notes, NCERT solutions, question bank, practice papers and recorded video lectures."
-  },
-  "class11-physics": {
-    name: "Class XI Physics — English Medium",
-    className: "Class XI", subject: "Physics", language: "English Medium",
-    type: "paid", fee: 499, description: "Chapter-wise Physics notes, NCERT solutions, question bank, practice papers and recorded video lectures."
-  },
-  "class12-physics": {
-    name: "Class XII Physics — English Medium",
-    className: "Class XII", subject: "Physics", language: "English Medium",
-    type: "paid", fee: 499, description: "Chapter-wise Physics notes, NCERT solutions, question bank, practice papers and recorded video lectures."
-  }
+  "class10-assamese-paid": {name:"Class X Science — Assamese Medium",className:"Class X",subject:"Science",language:"Assamese Medium",type:"paid",fee:299},
+  "class10-english": {name:"Class X Science — English Medium",className:"Class X",subject:"Science",language:"English Medium",type:"paid",fee:299},
+  "class11-physics": {name:"Class XI Physics — English Medium",className:"Class XI",subject:"Physics",language:"English Medium",type:"paid",fee:499},
+  "class12-physics": {name:"Class XII Physics — English Medium",className:"Class XII",subject:"Physics",language:"English Medium",type:"paid",fee:499}
 };
+/* Courses open for new enrolment. Add an ID here (and in database.rules.json) when a course launches. */
+const OPEN_COURSES = ["class10-assamese-paid","class12-physics"];
 
 async function saveSelection(courseId, userId, type){
   await set(ref(db,`studentSelections/${userId}/${courseId}`),{
@@ -253,104 +160,35 @@ async function saveSelection(courseId, userId, type){
 }
 
 async function loadCourse(){
-  if(!id){
-    document.getElementById("locked").style.display="none";
-    document.getElementById("resources").style.display="none";
-    document.getElementById("payCard").style.display="none";
-    await loadCourseCatalog();
-    return;
-  }
-
-  // The course page must not depend on a separate `courses/$id` database
-  // record just to identify a course. Older deployments did not have these
-  // records, which caused every View/Choose Course button to say "Course not found".
   const fallback = COURSE_CATALOG[id];
-  if(!fallback){
-    document.getElementById("courseName").textContent="Course not found";
-    document.getElementById("courseInfo").textContent="Please choose a course from the official course list.";
-    document.getElementById("locked").textContent="This course link is not recognised.";
-    document.getElementById("locked").style.display="block";
-    document.getElementById("payCard").style.display="none";
-    document.getElementById("catalogSection").style.display="block";
-    await loadCourseCatalog();
-    return;
-  }
-
+  if(!fallback || !OPEN_COURSES.includes(id)){ location.replace('courses.html'); return; }
+  course = fallback;
   try{
-    let dbCourse = null;
-    try {
-      const snap=await get(ref(db,`courses/${id}`));
-      if(snap.exists()) dbCourse=snap.val()||null;
-    } catch (dbError) {
-      // Public course description is available from the local catalogue even
-      // when database rules do not allow reading the optional catalogue node.
-      console.warn("Using built-in course catalogue; optional database lookup failed.", dbError);
-    }
-
-    course = {...fallback, ...(dbCourse||{})};
-    document.getElementById("courseName").textContent=course.name||fallback.name;
-    document.getElementById("courseBadge").textContent=course.type==="paid"?"💳 PAID COURSE":"🟢 FREE COURSE";
-    document.getElementById("courseInfo").textContent=[course.className,course.subject,course.language].filter(Boolean).join(" • ");
-
-    if(course.type==="paid"){
-      document.getElementById("freeEnrollCard").style.display="none";
-      document.getElementById("payCard").style.display=studentUid===ADMIN_UID?"none":"block";
-      setupPayment(course);
-      document.getElementById("locked").style.display="block";
-      document.getElementById("locked").textContent="🔒 Pay the course fee using UPI, enter your UTR, and submit it for teacher approval. Your course materials appear after approval.";
-      const saved=localStorage.getItem("ls_utr_"+id);
-      if(saved) document.getElementById("utr").value=saved;
-      if(studentUid!==ADMIN_UID) await saveSelection(id,studentUid,"paid");
-      document.getElementById("resources").style.display="none";
-      await checkStudentAccess();
-    }else{
-      document.getElementById("payCard").style.display="none";
-      document.getElementById("resources").style.display="none";
-      document.getElementById("locked").style.display="none";
-      document.getElementById("freeEnrollCard").style.display=studentUid===ADMIN_UID?"none":"block";
-      if(studentUid!==ADMIN_UID){
-        document.getElementById("freeEnrollBtn").onclick=async()=>{
-          try{
-            await saveSelection(id,studentUid,"free");
-            document.getElementById("freeEnrollMsg").textContent="Free course added to your account. Opening My Learning…";
-            location.href="dashboard.html";
-          }catch(err){console.error(err);document.getElementById("freeEnrollMsg").textContent="Could not enrol. Please check your connection and try again.";}
-        };
-      }
-    }
-  }catch(e){
-    console.error(e);
-    // Keep the payment/enrolment route usable even if an optional catalogue
-    // read fails unexpectedly.
-    course = fallback;
-    document.getElementById("courseName").textContent=fallback.name;
-    document.getElementById("courseBadge").textContent=fallback.type==="paid"?"💳 PAID COURSE":"🟢 FREE COURSE";
-    document.getElementById("courseInfo").textContent=[fallback.className,fallback.subject,fallback.language].filter(Boolean).join(" • ");
-    if(fallback.type==="paid"){
-      document.getElementById("payCard").style.display=studentUid===ADMIN_UID?"none":"block";
-      setupPayment(fallback);
-      document.getElementById("locked").style.display="block";
-      document.getElementById("locked").textContent="Payment details are available below. Resources appear after approval.";
-    } else {
-      document.getElementById("payCard").style.display="none";
-      document.getElementById("resources").style.display="none";
-      document.getElementById("locked").style.display="none";
-      document.getElementById("freeEnrollCard").style.display=studentUid===ADMIN_UID?"none":"block";
-    }
-  }
+    const snap=await get(ref(db,`courses/${id}`));
+    if(snap.exists()) course={...fallback,name:snap.val()?.name||fallback.name};
+  }catch(e){console.warn("Using built-in course catalogue.",e);}
+  document.getElementById("courseName").textContent=course.name;
+  document.getElementById("courseBadge").textContent="💳 PREMIUM COURSE";
+  document.getElementById("courseInfo").textContent=[course.className,course.subject,course.language].join(" • ");
+  document.getElementById("payCard").style.display=studentUid===ADMIN_UID?"none":"block";
+  setupPayment(course);
+  document.getElementById("locked").style.display="block";
+  document.getElementById("locked").textContent="🔒 Pay the course fee using UPI, enter your UTR, and submit it for teacher approval. Your course materials appear after approval.";
+  const saved=localStorage.getItem("ls_utr_"+id);
+  if(saved) document.getElementById("utr").value=saved;
+  document.getElementById("resources").style.display="none";
+  if(studentUid!==ADMIN_UID){try{await saveSelection(id,studentUid,"paid");}catch(e){console.warn("Could not save course selection.",e);}}
 }
 
 function unlock(){
   document.getElementById("locked").style.display="none";
   document.getElementById("resources").style.display="block";
 
-  const cats=id==="class10-assamese-free"?{
-    notes:"📖 Notes"
-  }:{
-    notes:"📖 Notes",
+  const cats={
+    notes:"📖 Premium Notes",
     solutions:"📘 NCERT Solutions",
-    ...(studentUid===ADMIN_UID||activePackage==="videos"?{videos:"🎥 Video Lectures"}:{}),
-    papers:"📄 Model Papers"
+    questions:"❓ Question Bank with Answers",
+    papers:"📄 Model Exam Question Papers"
   };
 
   Object.entries(cats).forEach(([cat,label])=>{
@@ -375,7 +213,7 @@ function unlock(){
           const title=esc(x.title||"Resource");
           const key=Object.keys(data).find(k=>data[k]===x);
           const href=`resource.html?course=${encodeURIComponent(id)}&category=${encodeURIComponent(cat)}&id=${encodeURIComponent(key||"")}`;
-          return `<div class="item"><strong>${title}</strong><p><a href="${href}">${cat==="videos"?"▶ Open video lecture →":"Open material →"}</a></p></div>`;
+          return `<div class="item"><strong>${title}</strong><p><a href="${href}">Open material →</a></p></div>`;
         }).join("")
         :'<p class="muted">Nothing added yet.</p>';
     });
@@ -469,10 +307,13 @@ document.getElementById("checkBtn").addEventListener("click",()=>{
   requestAccess(document.getElementById("utr").value);
 });
 
-onAuthStateChanged(auth,async user=>{
+if(id==='class10-assamese-free') location.replace('free.html');
+else if(!id) location.replace('courses.html');
+else onAuthStateChanged(auth,async user=>{
   if(!user){
+    if(!OPEN_COURSES.includes(id)){location.replace('courses.html');return;}
     const next=encodeURIComponent(location.pathname.split('/').pop()+(location.search||''));
-    location.replace('register.html');
+    location.replace('register.html?course='+encodeURIComponent(id));
     return;
   }
   studentUid=user.uid;
@@ -491,14 +332,12 @@ onAuthStateChanged(auth,async user=>{
     try{
       const approvedSnap=await get(ref(db,`courseAccess/${id}/${user.uid}`));
       if(approvedSnap.val()?.active===true){location.replace(`learn.html?course=${encodeURIComponent(id)}`);return;}
-      const freeSelection=await get(ref(db,`studentSelections/${user.uid}/${id}`));
-      if(id==='class10-assamese-free' && freeSelection.exists()){location.replace(`learn.html?course=${encodeURIComponent(id)}`);return;}
     }catch(accessError){console.warn('Could not check existing course access before enrolment.',accessError);}
   }
   authGatePassed=true;
   authReady=Promise.resolve();
   await loadCourse();
-  if(id) await checkStudentAccess();
+  if(OPEN_COURSES.includes(id)) await checkStudentAccess();
 });
 </script>
 
