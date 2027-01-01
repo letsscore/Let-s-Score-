@@ -92,7 +92,8 @@ let course=null;
 const UPI_NUMBER = "7636047997";
 const WHATSAPP_NUMBER = "917002137940";
 
-const COURSE_FEES = {"class10-assamese-paid":199,"class10-english":199,"class11-physics":499,"class12-physics":299};
+const NEW_YEAR_OFFER = Date.now() < 1801420200000; /* ends 31 Jan 2027, 11:59 PM IST */
+const COURSE_FEES = {"class10-assamese-paid":NEW_YEAR_OFFER?129:199,"class10-english":199,"class11-physics":499,"class12-physics":299};
 function packageDetails() {
   const fee = COURSE_FEES[id];
   return { package: "videos", fee, includesRecordedVideos: true, label: "Premium course" };
@@ -119,7 +120,7 @@ function setMessage(text,ok=false){
 
 
 const COURSE_CATALOG = {
-  "class10-assamese-paid": {name:"Class X Science — Assamese Medium",className:"Class X",subject:"Science",language:"Assamese Medium",type:"paid",fee:199},
+  "class10-assamese-paid": {name:"Class X Science — Assamese Medium",className:"Class X",subject:"Science",language:"Assamese Medium",type:"paid",fee:NEW_YEAR_OFFER?129:199},
   "class10-english": {name:"Class X Science — English Medium",className:"Class X",subject:"Science",language:"English Medium",type:"paid",fee:199},
   "class11-physics": {name:"Class XI Physics — English Medium",className:"Class XI",subject:"Physics",language:"English Medium",type:"paid",fee:499},
   "class12-physics": {name:"Class XII Physics — English Medium",className:"Class XII",subject:"Physics",language:"English Medium",type:"paid",fee:299}

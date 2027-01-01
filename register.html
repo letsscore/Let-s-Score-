@@ -17,7 +17,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),$=
 function say(t){$('registerMsg').textContent=t}
 /* Valid course IDs — these must match enrolment.html, course.html, login.html, courses.html, common.js and the database rules. Do not rename. */
 const COURSES=[
- {id:'class10-assamese-paid',name:'Class X Science — Assamese Medium',type:'paid',price:'₹199'},
+ {id:'class10-assamese-paid',name:'Class X Science — Assamese Medium',type:'paid',price:Date.now()<1801420200000?'₹129':'₹199'},
  {id:'class12-physics',name:'Class XII Physics — English Medium',type:'paid',price:'₹299'}
 ];
 const courseById=id=>COURSES.find(c=>c.id===id);
